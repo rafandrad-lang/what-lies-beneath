@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R. Andrade — Author | What Lies Beneath</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Tone.js for subtle procedural ambient sound cue (no external audio files) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <!-- Editorial & Literary Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    // Configure Tailwind custom colors and font families matching the Gothic maritime palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080b0e',
+            charcoal: '#0e1419',
+            midnight: '#141d24',
+            parchment: '#ebe5d8',
+            seabreeze: '#9aa6b2',
+            brass: '#c6a35d',
+            verdigris: '#3b8c7a',
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom subtle textures, atmospheric gradients, and refined literary borders */
+    body {
+      background-color: #080b0e;
+      color: #ebe5d8;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-atmosphere {
+      background:
+        radial-gradient(circle at 75% 20%, rgba(59, 140, 122, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(198, 163, 93, 0.10) 0%, transparent 45%),
+        linear-gradient(180deg, #080b0e 0%, #0e1419 55%, #080b0e 100%);
+    }
+
+    .gothic-card {
+      background: linear-gradient(165deg, rgba(20, 29, 36, 0.92) 0%, rgba(14, 20, 25, 0.96) 100%);
+      border: 1px solid rgba(198, 163, 93, 0.22);
+      box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .gothic-card:hover {
+      border-color: rgba(198, 163, 93, 0.45);
+    }
+
+    .brass-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(198, 163, 93, 0.45), transparent);
+    }
+
+    .fade-swap {
+      animation: gentleFade 0.35s ease-out;
+    }
+
+    @keyframes gentleFade {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Subtle placeholder parchment surface behind engraving frames before local image files load */
+    .engraving-frame {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(59, 140, 122, 0.14), transparent 65%),
+        linear-gradient(155deg, #162028 0%, #0b1014 100%);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-parchment antialiased selection:bg-verdigris/30 selection:text-parchment">
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-brass/15 bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+      <!-- Brand Mark -->
+      <a href="#top" class="group flex items-center gap-3">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full border border-brass/45 bg-midnight font-display text-sm font-semibold text-brass transition group-hover:border-brass">
+          RA
+        </span>
+        <div>
+          <span class="block font-display text-base tracking-[0.22em] text-parchment sm:text-lg">
+            R. ANDRADE
+          </span>
+          <span class="block text-[11px] tracking-[0.16em] text-seabreeze uppercase">
+            Gothic &amp; Cosmic Fiction
+          </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-2 sm:gap-6 text-sm text-seabreeze">
+        <a href="#book" class="rounded-lg px-2.5 py-1.5 transition hover:bg-midnight hover:text-parchment">
+          Book
+        </a>
+        <a href="#engravings" class="rounded-lg px-2.5 py-1.5 transition hover:bg-midnight hover:text-parchment">
+          Engravings
+        </a>
+        <a href="#world" class="rounded-lg px-2.5 py-1.5 transition hover:bg-midnight hover:text-parchment">
+          World &amp; Characters
+        </a>
+        <a href="#about" class="rounded-lg px-2.5 py-1.5 transition hover:bg-midnight hover:text-parchment">
+          About
+        </a>
+        <a href="#connect" class="rounded-lg px-2.5 py-1.5 transition hover:bg-midnight hover:text-parchment">
+          Newsletter/Connect
+        </a>
+      </nav>
+
+      <!-- Prominent Get the Book CTA -->
+      <a
+        href="https://www.amazon.com/dp/B0HKM7BJQM?dplnkId=7c6c14ad-0b4d-4a03-86b1-c47139041b82"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-xl border border-brass bg-brass px-4 py-2.5 text-xs font-semibold tracking-wider text-obsidian uppercase transition hover:bg-parchment hover:border-parchment"
+      >
+        Get the Book
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="top" class="hero-atmosphere relative border-b border-brass/15 py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <!-- Left Editorial Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-verdigris/40 bg-midnight/80 px-3.5 py-1.5 text-xs tracking-widest text-verdigris uppercase">
+            <span class="h-2 w-2 rounded-full bg-verdigris"></span>
+            1893 Lisbon &bull; The Atlantic Abyss
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-display text-sm tracking-[0.25em] text-brass uppercase">
+              R. Andrade Presents
+            </p>
+            <h1 class="font-serif text-5xl font-semibold leading-[1.03] tracking-tight text-parchment sm:text-6xl lg:text-7xl">
+              What Lies Beneath
+            </h1>
+          </div>
+
+          <p class="max-w-2xl font-serif text-xl italic leading-relaxed text-parchment/90 sm:text-2xl">
+            Winter fog over 1893 Lisbon, whispered secret societies, ancestral bargains bound in salt and ink, and an abyssal dread waiting beneath the tide.
+          </p>
+
+          <p class="max-w-xl text-sm leading-relaxed text-seabreeze sm:text-base">
+            A dark historical queer romance intertwined with nineteenth-century Gothic atmosphere and Lovecraftian cosmic horror—where a quiet archivist and a brooding stranger uncover truths that refuse to stay buried.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a
+              href="#book"
+              class="rounded-xl border border-brass/70 bg-midnight px-5 py-3 text-sm font-medium text-parchment transition hover:border-brass hover:bg-charcoal"
+            >
+              Explore What Lies Beneath
+            </a>
+            <a
+              href="https://www.amazon.com/dp/B0HKM7BJQM?dplnkId=7c6c14ad-0b4d-4a03-86b1-c47139041b82"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl bg-brass px-5 py-3 text-sm font-semibold text-obsidian transition hover:bg-parchment"
+            >
+              Order on Amazon
+            </a>
+            <a
+              href="https://www.tiktok.com/@r.andrade_author"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-xl border border-verdigris/45 bg-verdigris/10 px-4 py-3 text-sm font-medium text-parchment transition hover:border-verdigris hover:bg-verdigris/20"
+            >
+              TikTok @r.andrade_author
+            </a>
+          </div>
+
+          <!-- Interactive Atmosphere Sound Cue & Quote Switcher Controls -->
+          <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-brass/15">
+            <button
+              id="audioToggleBtn"
+              type="button"
+              aria-pressed="false"
+              class="inline-flex items-center gap-2.5 rounded-xl border border-brass/30 bg-charcoal px-3.5 py-2 text-xs font-medium text-seabreeze transition hover:border-brass hover:text-parchment"
+            >
+              <span id="audioDot" class="h-2.5 w-2.5 rounded-full bg-seabreeze/50"></span>
+              <span id="audioLabel">Atmosphere Audio Cue: Off</span>
+            </button>
+
+            <button
+              id="cycleQuoteBtn"
+              type="button"
+              class="inline-flex items-center gap-2 rounded-xl border border-brass/30 bg-charcoal px-3.5 py-2 text-xs font-medium text-brass transition hover:border-brass hover:bg-midnight"
+            >
+              <span>Next Epigraph / Line</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+          <p id="audioNotice" class="text-xs text-verdigris/90 min-h-[1rem]"></p>
+        </div>
+
+        <!-- Right Atmospheric Folio / Quote Card -->
+        <div class="lg:col-span-5">
+          <div class="gothic-card rounded-2xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-brass/20 pb-3">
+              <span class="font-display text-xs tracking-[0.2em] text-brass uppercase">
+                Folio &amp; Tide Note
+              </span>
+              <span id="heroQuoteTag" class="rounded-md bg-midnight px-2.5 py-1 text-[11px] font-medium text-verdigris">
+                Charles Baudelaire (1857)
+              </span>
+            </div>
+
+            <blockquote id="heroQuoteText" class="fade-swap font-serif text-xl italic leading-relaxed text-parchment sm:text-2xl">
+              &ldquo;Free man, you will always cherish the sea! The sea is your mirror; you contemplate your soul in the infinite unrolling of its billows, and your mind is an abyss no less bitter.&rdquo;
+            </blockquote>
+
+            <p id="heroQuoteSub" class="text-xs leading-relaxed text-seabreeze">
+              Opening invocation from <em>The Flowers of Evil</em>, setting the maritime and psychological currents of <em>What Lies Beneath</em>.
+            </p>
+
+            <div class="brass-divider"></div>
+
+            <!-- Inline SVG Emblem (zero broken external images) -->
+            <div class="flex items-center gap-4">
+              <svg
+                class="h-14 w-14 shrink-0 text-brass"
+                viewBox="0 0 64 64"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="1.2" stroke-opacity="0.55" />
+                <polygon points="32,8 52,20 52,44 32,56 12,44 12,20" stroke="currentColor" stroke-width="1.2" />
+                <circle cx="32" cy="32" r="9" stroke="#3b8c7a" stroke-width="1.4" />
+                <path d="M18 38C23 34 27 42 32 38C37 34 41 42 46 38" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+              </svg>
+              <div class="text-xs text-seabreeze space-y-1">
+            <p class="font-display tracking-wider text-parchment uppercase">
+              Society of the Icosahedron
+            </p>
+            <p>
+              Archival ledgers, inverted coastlines, and family legacies stretching from Lisbon to the southern cliffs.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- MEDIUM PRESENTATION SHOWCASE: COVER CHARACTERS ALONG THE MISTY COASTAL WALKWAY -->
+<section aria-label="Character Presentation Showcase" class="border-b border-brass/15 bg-obsidian py-10 sm:py-14">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="gothic-card rounded-2xl p-5 sm:p-7">
+      <div class="grid items-center gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <button
+            type="button"
+            data-lightbox-trigger="4"
+            class="engraving-trigger group relative block w-full text-left focus:outline-none"
+            aria-label="Inspect Marc and Edward along the misty coastal stone walkway at night"
+          >
+            <div class="engraving-frame relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-brass/25">
+              <img
+                src="hero-characters.jpg"
+                alt="Marc de Veiga and Edward Galanis standing on a misty stone walkway beside a lantern and dark harbor waves at night"
+                class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <div class="hidden h-full w-full">
+                <svg viewBox="0 0 800 450" class="h-full w-full object-cover" role="img" aria-label="Two characters on a misty coastal stone walkway at night">
+                  <defs>
+                    <linearGradient id="heroWalkSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#091015" />
+                      <stop offset="55%" stop-color="#142329" />
+                      <stop offset="100%" stop-color="#1c3033" />
+                    </linearGradient>
+                    <radialGradient id="heroLanternGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#f0c065" stop-opacity="0.65" />
+                      <stop offset="100%" stop-color="#f0c065" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="800" height="450" fill="url(#heroWalkSky)" />
+                  <!-- Stone harbor wall & restless waves -->
+                  <path d="M470,325 Q585,295 705,322 T800,318 L800,450 L470,450 Z" fill="#0f1d22" />
+                  <path d="M485,352 Q600,328 720,355 T800,350" stroke="#7ea29b" stroke-width="1.8" fill="none" opacity="0.55" />
+                  <rect x="470" y="318" width="330" height="14" fill="#182428" stroke="#475c61" stroke-width="1.2" />
+                  <!-- Left stone wall & warm lantern -->
+                  <polygon points="0,0 165,0 165,450 0,450" fill="#11191e" stroke="#36484d" stroke-width="1.4" />
+                  <circle cx="195" cy="120" r="85" fill="url(#heroLanternGlow)" />
+                  <line x1="165" y1="120" x2="195" y2="120" stroke="#c6a35d" stroke-width="2" />
+                  <circle cx="195" cy="120" r="5" fill="#f6cf7e" />
+                  <!-- Character 1 (left, glasses & open book) -->
+                  <path d="M235,450 L255,255 L345,255 L368,450 Z" fill="#1a2226" stroke="#8a9ba0" stroke-width="1.2" />
+                  <circle cx="300" cy="215" r="26" fill="#252e33" stroke="#d5cab8" stroke-width="1.3" />
+                  <circle cx="291" cy="215" r="6" fill="none" stroke="#c6a35d" stroke-width="1.3" />
+                  <circle cx="309" cy="215" r="6" fill="none" stroke="#c6a35d" stroke-width="1.3" />
+                  <polygon points="278,340 325,326 332,356 285,370" fill="#2f2419" stroke="#c6a35d" stroke-width="1.2" />
+                  <!-- Character 2 (right, dark coat & cravat) -->
+                  <path d="M365,450 L388,235 L495,235 L520,450 Z" fill="#11171c" stroke="#6f848a" stroke-width="1.2" />
+                  <circle cx="442" cy="192" r="28" fill="#1b2328" stroke="#d5cab8" stroke-width="1.3" />
+                  <polygon points="424,235 460,235 442,278" fill="#1f3536" stroke="#c6a35d" stroke-width="1.1" />
+                  <!-- Mist layer -->
+                  <rect x="0" y="295" width="800" height="38" fill="#9aa6b2" opacity="0.08" />
+                </svg>
+              </div>
+              <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-brass/40 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-parchment opacity-90 transition group-hover:border-brass">
+                Inspect Scene &nearr;
+              </span>
+            </div>
+          </button>
+        </div>
+
+        <div class="lg:col-span-5 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-wider">
+            <span class="text-verdigris font-semibold">Cast &amp; Quay</span>
+            <span class="font-mono text-seabreeze">hero-characters.jpg</span>
+          </div>
+          <h2 class="font-serif text-3xl font-semibold text-parchment">
+            Two Men Against the Night Tide
+          </h2>
+          <p class="font-serif text-lg italic leading-relaxed text-parchment/90">
+            Along the fog-draped stone walkway beside the harbor, an archivist&rsquo;s ledger meets a traveler&rsquo;s quiet resolve beneath lantern light and restless Atlantic swells.
+          </p>
+          <p class="text-xs leading-relaxed text-seabreeze">
+            Uses <code class="font-mono text-brass">hero-characters.jpg</code> from your site folder automatically when uploaded, while showing an inline engraving fallback until the local file is present.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. FEATURED BOOK ("WHAT LIES BENEATH") SECTION -->
+<section id="book" class="border-b border-brass/15 bg-charcoal py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-12">
+      <div class="flex flex-col justify-between gap-4 border-b border-brass/15 pb-6 md:flex-row md:items-end">
+        <div>
+          <p class="font-display text-xs tracking-[0.22em] text-brass uppercase">
+            Featured Novel
+          </p>
+          <h2 class="mt-1 font-serif text-4xl font-semibold text-parchment sm:text-5xl">
+            What Lies Beneath
+          </h2>
+        </div>
+        <p class="max-w-md text-sm text-seabreeze">
+          Written by <span class="text-parchment font-medium">R. Andrade</span>. Available across Amazon storefronts in digital and print formats.
+        </p>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Left Column: Edition / Storefront Selector & Link Reference -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="gothic-card rounded-2xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-sm tracking-[0.16em] text-brass uppercase">
+                Editions &amp; Storefronts
+              </h3>
+              <span class="text-xs text-seabreeze">Select format</span>
+            </div>
+
+            <!-- Format Toggle Buttons -->
+            <div class="grid grid-cols-2 gap-3" role="tablist" aria-label="Book Editions">
+              <button
+                id="tabKindle"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                class="edition-tab rounded-xl border border-brass bg-brass/15 px-4 py-3 text-left transition"
+              >
+                <span class="block text-xs font-semibold uppercase tracking-wider text-brass">Kindle / eBook</span>
+                <span class="mt-0.5 block text-xs text-parchment">Main Amazon Listing</span>
+              </button>
+
+              <button
+                id="tabPrint"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                class="edition-tab rounded-xl border border-brass/25 bg-midnight px-4 py-3 text-left transition hover:border-brass/50"
+              >
+                <span class="block text-xs font-semibold uppercase tracking-wider text-seabreeze">Print Edition</span>
+                <span class="mt-0.5 block text-xs text-parchment">ASIN B0HL643TR6</span>
+              </button>
+            </div>
+
+            <!-- Edition Details Panel -->
+            <div id="editionDetailBox" class="fade-swap rounded-xl border border-brass/20 bg-obsidian/80 p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span id="editionTitle" class="font-serif text-xl font-semibold text-parchment">
+                  Kindle Edition — Primary Amazon Listing
+                </span>
+                <span id="editionBadge" class="rounded bg-verdigris/20 px-2 py-0.5 text-[11px] font-medium text-verdigris">
+                  Digital
+                </span>
+              </div>
+              <p id="editionDesc" class="text-xs leading-relaxed text-seabreeze">
+                Direct access to the primary Amazon listing for <em>What Lies Beneath</em> by R. Andrade. Ideal for e-readers and mobile reading.
+              </p>
+              <div class="rounded-lg bg-midnight/90 px-3 py-2 text-[11px] font-mono text-parchment/85 break-all">
+                https://www.amazon.com/dp/B0HKM7BJQM?dplnkId=7c6c14ad-0b4d-4a03-86b1-c47139041b82
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button
+                  id="copyLinkBtn"
+                  type="button"
+                  class="rounded-lg border border-brass/35 bg-midnight px-3 py-1.5 text-xs font-medium text-parchment transition hover:border-brass"
+                >
+                  Copy Storefront Link
+                </button>
+                <a
+                  id="editionStoreLink"
+                  href="https://www.amazon.com/dp/B0HKM7BJQM?dplnkId=7c6c14ad-0b4d-4a03-86b1-c47139041b82"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-brass px-3.5 py-1.5 text-xs font-semibold text-obsidian transition hover:bg-parchment"
+                >
+                  Open on Amazon &nearr;
+                </a>
+              </div>
+              <p id="copyFeedback" class="text-xs text-verdigris min-h-[1rem]"></p>
+            </div>
+
+            <!-- Print ASIN Reference Note -->
+            <div class="rounded-xl border border-verdigris/30 bg-verdigris/10 p-4 text-xs text-parchment/90 leading-relaxed">
+              <strong class="font-semibold text-verdigris">Print Reference Note:</strong> Physical copies of <em>What Lies Beneath</em> correspond to print ASIN <code class="font-mono text-brass">B0HL643TR6</code> across regional Amazon marketplaces (including US and Brazil storefronts), with independent storefront rankings from the Kindle edition.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Synopsis, Tropes & Interactive Excerpt Switcher -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="gothic-card rounded-2xl p-6 sm:p-8 space-y-6">
+            <div class="space-y-3">
+              <h3 class="font-display text-sm tracking-[0.18em] text-brass uppercase">
+                Synopsis
+              </h3>
+              <p class="font-serif text-xl leading-relaxed text-parchment/95">
+                In December 1893, archivist Marc de Veiga spends his days surrounded by dusty ledgers, old maps, and the echo of his late father Afonso&rsquo;s obsession with forgotten maritime lore inside Lisbon&rsquo;s Academy of Sciences.
+              </p>
+              <p class="text-sm leading-relaxed text-seabreeze">
+                Everything shifts when Edward Galanis arrives at night bearing a strange, tarnished brass astrolabe etched with unearthly script—and carrying ties to a hidden past that links their families through secret gatherings, vanished kin, and a looming solstice far down the coast. As desire and suspicion pull Marc and Edward closer, every clue peels back another layer of a quiet, terrifying design.
+              </p>
+            </div>
+
+            <!-- Tropes / Themes Tags -->
+            <div class="space-y-2.5">
+              <span class="block text-xs font-semibold tracking-wider text-seabreeze uppercase">
+                Themes &amp; Atmosphere
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">1893 Lisbon</span>
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">Gothic Horror</span>
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">Cosmic Dread</span>
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">Dark M/M Romance</span>
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">Secret Societies</span>
+                <span class="rounded-lg border border-brass/30 bg-midnight px-3 py-1 text-xs text-parchment">Family Secrets</span>
+              </div>
+            </div>
+
+            <div class="brass-divider"></div>
+
+            <!-- Interactive Excerpt / Epigraph Switcher -->
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-display text-sm tracking-[0.18em] text-brass uppercase">
+                  Read Excerpt &amp; Epigraph
+                </h3>
+                <div class="flex flex-wrap gap-1.5" role="group" aria-label="Excerpt Switcher">
+                  <button
+                    type="button"
+                    data-excerpt="epigraph"
+                    class="excerpt-btn rounded-lg border border-brass bg-brass/20 px-3 py-1.5 text-xs font-medium text-parchment transition"
+                  >
+                    Baudelaire Epigraph
+                  </button>
+                  <button
+                    type="button"
+                    data-excerpt="archive"
+                    class="excerpt-btn rounded-lg border border-brass/25 bg-midnight px-3 py-1.5 text-xs font-medium text-seabreeze transition hover:text-parchment"
+                  >
+                    1893 Lisbon Archive
+                  </button>
+                  <button
+                    type="button"
+                    data-excerpt="teaser"
+                    class="excerpt-btn rounded-lg border border-brass/25 bg-midnight px-3 py-1.5 text-xs font-medium text-seabreeze transition hover:text-parchment"
+                  >
+                    Spoiler-Free Teaser
+                  </button>
+                </div>
+              </div>
+
+              <div id="excerptCard" class="fade-swap rounded-xl border border-brass/20 bg-obsidian/85 p-5 space-y-3">
+                <p id="excerptHeading" class="font-display text-xs tracking-[0.16em] text-verdigris uppercase">
+                  Epigraph &bull; Charles Baudelaire, The Flowers of Evil (1857)
+                </p>
+                <p id="excerptBody" class="font-serif text-lg italic leading-relaxed text-parchment sm:text-xl">
+                  &ldquo;Free man, you will always cherish the sea! The sea is your mirror; you contemplate your soul in the infinite unrolling of its billows, and your mind is an abyss no less bitter.&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WORLD & CHARACTERS INTERACTIVE EXPLORER -->
+  <section id="world" class="border-b border-brass/15 bg-obsidian py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div class="space-y-2">
+          <p class="font-display text-xs tracking-[0.22em] text-brass uppercase">
+            Dossier &amp; Geography
+          </p>
+          <h2 class="font-serif text-4xl font-semibold text-parchment sm:text-5xl">
+            World &amp; Characters
+          </h2>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="inline-flex rounded-xl border border-brass/25 bg-charcoal p-1" role="tablist" aria-label="World and Characters Filter">
+          <button
+            type="button"
+            data-world-filter="all"
+            class="world-filter-btn rounded-lg bg-brass px-3.5 py-2 text-xs font-semibold text-obsidian transition"
+          >
+            All Entries
+          </button>
+          <button
+            type="button"
+            data-world-filter="characters"
+            class="world-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-seabreeze transition hover:text-parchment"
+          >
+            Characters
+          </button>
+          <button
+            type="button"
+            data-world-filter="lore"
+            class="world-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-seabreeze transition hover:text-parchment"
+          >
+            Society &amp; Lore
+          </button>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="worldGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Marc de Veiga -->
+        <article data-category="characters" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-verdigris font-semibold">Character</span>
+              <span class="text-seabreeze">Lisbon Archivist</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">Marc de Veiga</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              Thirty-two years old and tethered to the quiet routines of the Academy, Marc relies on evidence and order—until his late father&rsquo;s hidden papers and Edward&rsquo;s arrival pull him toward mysteries he cannot measure with reason alone.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-brass/90 italic">
+            Ink-stained hands, emerald eyes, and a reluctant descent into the unseen.
+          </div>
+        </article>
+
+        <!-- Edward Galanis -->
+        <article data-category="characters" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-verdigris font-semibold">Character</span>
+              <span class="text-seabreeze">Traveler &amp; Heir</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">Edward Galanis</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              Carrying the scent of sea salt, tobacco, and old wealth, Edward arrives in Lisbon with a rare brass astrolabe and a search that grows urgent when his sister vanishes—sparking a charged connection with Marc.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-brass/90 italic">
+            Poised, fiercely protective, and haunted by the ties of his own bloodline.
+          </div>
+        </article>
+
+        <!-- Valeriano -->
+        <article data-category="characters" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-verdigris font-semibold">Character</span>
+              <span class="text-seabreeze">Chief Curator &amp; Mentor</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">Valeriano</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              Sharp-tongued, theatrical, and fiercely loyal to Marc after Afonso&rsquo;s passing, Valeriano knows the Academy&rsquo;s dusty corners and long history better than almost anyone—and offers grounded counsel when shadows close in.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-brass/90 italic">
+            Pince-nez, dry humor, and steady loyalty in the archive&rsquo;s dim halls.
+          </div>
+        </article>
+
+        <!-- Alexandre & Helena -->
+        <article data-category="characters" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-verdigris font-semibold">Character</span>
+              <span class="text-seabreeze">Edward&rsquo;s Parents</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">Alexandre &amp; Helena</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              Behind their polished standing and maritime influence lies a complex, decades-long family history shaped by ambition, survival, and old bargains—casting a heavy shadow over Edward and everything he seeks to uncover.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-brass/90 italic">
+            Elegance, unspoken history, and choices whose echoes reach across years.
+          </div>
+        </article>
+
+        <!-- The Society of the Icosahedron -->
+        <article data-category="lore" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-brass font-semibold">Lore</span>
+              <span class="text-seabreeze">Clandestine Circle</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">The Society of the Icosahedron</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              Masked behind polite patronage, rare curiosities, and high-society gatherings, the Society operates with quiet influence and rituals tied to dates, relics, and hidden chambers far beneath ordinary view.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-verdigris italic">
+              Where refined appearances conceal ancient, unsettling designs.
+          </div>
+        </article>
+
+        <!-- Lisbon to the Algarve & Aklo / The Abyss -->
+        <article data-category="lore" class="world-card gothic-card rounded-2xl p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+              <span class="text-brass font-semibold">Lore</span>
+              <span class="text-seabreeze">Coast &amp; Abyss</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-parchment">Lisbon to the Algarve &amp; Aklo</h3>
+            <p class="text-sm leading-relaxed text-seabreeze">
+              From the rain-slicked cobbles of Lisbon and the Tagus down to the fog-draped cliffs of the Algarve, angular Aklo symbols, sea-worn relics, and deep-ocean dread bind geography to waking nightmares.
+            </p>
+          </div>
+          <div class="border-t border-brass/15 pt-3 text-xs text-verdigris italic">
+              Cold brine, shifting horizons, and symbols that test sanity.
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4B. GOTHIC ENGRAVINGS GALLERY -->
+  <section id="engravings" class="border-b border-brass/15 bg-charcoal py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
+      <div class="flex flex-col justify-between gap-4 border-b border-brass/15 pb-6 md:flex-row md:items-end">
+        <div class="space-y-2">
+          <p class="font-display text-xs tracking-[0.22em] text-brass uppercase">
+            Illustrated Folio
+          </p>
+          <h2 class="font-serif text-4xl font-semibold text-parchment sm:text-5xl">
+            Gothic Engravings
+          </h2>
+        </div>
+        <p class="max-w-lg text-sm text-seabreeze leading-relaxed">
+          Atmospheric plates evoked by <em>What Lies Beneath</em>. Click any engraving to inspect it closely in the folio viewer.
+        </p>
+      </div>
+
+      <!-- Folder & Filename Guidance Banner -->
+      <div class="rounded-2xl border border-brass/25 bg-midnight/85 p-5 text-xs text-seabreeze space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-display text-xs tracking-[0.16em] text-brass uppercase">
+            Publishing &amp; Image Folder Guide
+          </span>
+          <span class="rounded bg-verdigris/15 px-2.5 py-0.5 text-[11px] font-medium text-verdigris">
+            Works Immediately + Optional Local JPG Override
+          </span>
+        </div>
+        <p class="leading-relaxed text-parchment/85">
+          All four plates render immediately with built-in archival engraving artwork right here in preview and offline. If you also place matching local JPGs in the <strong class="text-parchment">exact same folder</strong> as your HTML file using
+          <code class="font-mono text-brass">maritime-chart.jpg</code>,
+          <code class="font-mono text-brass">lisbon-harbor.jpg</code>,
+          <code class="font-mono text-brass">academy-hall.jpg</code>, and
+          <code class="font-mono text-brass">subterranean-chapel.jpg</code>,
+          the page automatically loads your local JPGs instead.
+        </p>
+      </div>
+
+      <!-- 4 Selected Engravings Grid -->
+      <div class="grid gap-6 md:grid-cols-2">
+        <!-- 1. Maritime Chart Engraving -->
+        <article class="gothic-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <button
+              type="button"
+              data-lightbox-trigger="0"
+              class="engraving-trigger group relative block w-full text-left focus:outline-none"
+              aria-label="Inspect Maritime Chart of the Lusitanian Coast and Atlantic in full view"
+            >
+              <div class="engraving-frame relative aspect-[16/10] w-full overflow-hidden border-b border-brass/20">
+                <img
+                  src="maritime-chart.jpg"
+                  alt="Maritime Chart of the Lusitanian Coast and Atlantic showing compass rose, coastline, and sea legends"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="hidden h-full w-full">
+                  <svg viewBox="0 0 800 500" class="h-full w-full object-cover" role="img" aria-label="Maritime Chart of the Lusitanian Coast and Atlantic">
+                    <defs>
+                      <linearGradient id="chartParchment" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#e3d3b0" />
+                        <stop offset="55%" stop-color="#d2be94" />
+                        <stop offset="100%" stop-color="#b69e72" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#chartParchment)" />
+                    <rect x="22" y="22" width="756" height="456" fill="none" stroke="#3c2d1d" stroke-width="2.5" />
+                    <rect x="30" y="30" width="740" height="440" fill="none" stroke="#6b5133" stroke-width="1" stroke-dasharray="6 4" />
+                    <!-- Compass rose -->
+                    <g transform="translate(220,310)" stroke="#2f2214" fill="none">
+                      <circle r="76" stroke-width="1.2" opacity="0.7" />
+                      <circle r="54" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+                      <line x1="-180" y1="0" x2="520" y2="-40" stroke="#5c462b" stroke-width="0.75" opacity="0.45" />
+                      <line x1="-140" y1="-160" x2="480" y2="140" stroke="#5c462b" stroke-width="0.75" opacity="0.45" />
+                      <line x1="-80" y1="170" x2="460" y2="-160" stroke="#5c462b" stroke-width="0.75" opacity="0.45" />
+                      <polygon points="0,-78 10,-14 0,0 -10,-14" fill="#2f2214" />
+                      <polygon points="0,78 10,14 0,0 -10,14" fill="#2f2214" />
+                      <polygon points="78,0 14,10 0,0 14,-10" fill="#2f2214" />
+                      <polygon points="-78,0 -14,10 0,0 -14,-10" fill="#2f2214" />
+                      <circle r="7" fill="#3b8c7a" stroke="#2f2214" stroke-width="1.4" />
+                    </g>
+                    <!-- Lusitanian & southern coastline -->
+                    <path d="M360,30 C375,85 350,130 335,175 C320,220 275,248 285,272 C298,295 390,275 465,295 C530,312 585,365 620,470 L770,470 L770,30 Z" fill="#c3ad82" stroke="#2f2214" stroke-width="2" />
+                    <!-- Hill hachures -->
+                    <path d="M430,130 Q465,95 500,130 M490,150 Q530,110 570,150 M540,210 Q585,175 630,210 M410,220 Q450,190 490,220" stroke="#4a3823" stroke-width="1.4" fill="none" opacity="0.75" />
+                    <!-- Sea serpent motif -->
+                    <path d="M95,145 Q125,115 155,145 T215,145 Q235,130 250,138" stroke="#2f2214" stroke-width="2.2" fill="none" />
+                    <circle cx="253" cy="137" r="4" fill="#2f2214" />
+                    <!-- Cartouche -->
+                    <rect x="520" y="48" width="225" height="92" fill="#e8dac0" stroke="#2f2214" stroke-width="1.6" />
+                    <text x="632" y="72" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#261b10" letter-spacing="1.5">MARIS LUSITANICI</text>
+                    <text x="632" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="15" fill="#3a2a1a">Ora Australis &amp; Oceanus</text>
+                    <text x="632" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#544029" letter-spacing="2">ANNO MDCCCXCIII</text>
+                    <text x="145" y="88" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15" fill="#261b10" letter-spacing="2.5">OCEANUS</text>
+                    <text x="145" y="108" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#261b10" letter-spacing="2">OCCIDENTALIS</text>
+                  </svg>
+                </div>
+                <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-brass/40 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-parchment opacity-90 transition group-hover:border-brass">
+                  Inspect Plate &nearr;
+                </span>
+              </div>
+            </button>
+
+            <div class="p-6 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+                <span class="text-verdigris font-semibold">Cartography &amp; Tides</span>
+                <span class="font-mono text-seabreeze">maritime-chart.jpg</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-parchment">
+                Maritime Chart of the Lusitanian Coast &amp; Atlantic
+              </h3>
+              <p class="text-sm leading-relaxed text-seabreeze">
+                Aged parchment, compass lines, and treacherous waters tracing the southern coast and Atlantic reaches—where charted harbors give way to deep, uncharted currents.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Lisbon Night Fog & Stormy Harbor Engraving -->
+        <article class="gothic-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <button
+              type="button"
+              data-lightbox-trigger="1"
+              class="engraving-trigger group relative block w-full text-left focus:outline-none"
+              aria-label="Inspect Lisbon Night Fog and Stormy Harbor in full view"
+            >
+              <div class="engraving-frame relative aspect-[16/10] w-full overflow-hidden border-b border-brass/20">
+                <img
+                  src="lisbon-harbor.jpg"
+                  alt="Lisbon Night Fog and Stormy Harbor with lantern-lit streets and restless dark waves"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="hidden h-full w-full">
+                  <svg viewBox="0 0 800 500" class="h-full w-full object-cover" role="img" aria-label="Lisbon Night Fog and Stormy Harbor">
+                    <defs>
+                      <linearGradient id="harborSky" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0b1318" />
+                        <stop offset="55%" stop-color="#182a30" />
+                        <stop offset="100%" stop-color="#223b3b" />
+                      </linearGradient>
+                      <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#e8b85a" stop-opacity="0.65" />
+                        <stop offset="100%" stop-color="#e8b85a" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="url(#harborSky)" />
+                    <!-- Stormy waves -->
+                    <path d="M0,335 Q120,305 240,335 T480,335 T720,335 T800,330 L800,500 L0,500 Z" fill="#101f24" />
+                    <path d="M0,365 Q150,340 300,368 T600,365 T800,360" stroke="#7fa39c" stroke-width="2" fill="none" opacity="0.6" />
+                    <path d="M40,405 Q190,382 340,408 T640,402 T800,398" stroke="#c6a35d" stroke-width="1.3" fill="none" opacity="0.45" />
+                    <!-- Old Lisbon facades left & right -->
+                    <polygon points="0,20 195,95 195,430 0,500" fill="#131c21" stroke="#34494e" stroke-width="1.5" />
+                    <polygon points="800,10 610,115 610,440 800,500" fill="#11191e" stroke="#34494e" stroke-width="1.5" />
+                    <!-- Distant hillside lights -->
+                    <path d="M200,295 Q360,235 610,275 L610,335 L200,335 Z" fill="#16252b" />
+                    <circle cx="310" cy="272" r="2" fill="#e8b85a" opacity="0.8" />
+                    <circle cx="365" cy="262" r="2.2" fill="#e8b85a" opacity="0.7" />
+                    <circle cx="430" cy="255" r="1.8" fill="#e8b85a" opacity="0.75" />
+                    <circle cx="495" cy="266" r="2" fill="#e8b85a" opacity="0.65" />
+                    <!-- Streetlamp glow & post -->
+                    <circle cx="235" cy="205" r="78" fill="url(#lampGlow)" />
+                    <line x1="235" y1="205" x2="235" y2="335" stroke="#29383d" stroke-width="3" />
+                    <circle cx="235" cy="205" r="5" fill="#f3ca74" />
+                    <!-- Cloaked figure in mist -->
+                    <path d="M275,380 L292,315 L312,315 L328,382 Z" fill="#090e12" stroke="#5b7a78" stroke-width="1" />
+                    <circle cx="302" cy="305" r="8" fill="#090e12" stroke="#5b7a78" stroke-width="1" />
+                    <!-- Drifting mist bands -->
+                    <rect x="0" y="255" width="800" height="42" fill="#9aa6b2" opacity="0.09" />
+                    <rect x="0" y="315" width="800" height="36" fill="#ebe5d8" opacity="0.08" />
+                  </svg>
+                </div>
+                <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-brass/40 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-parchment opacity-90 transition group-hover:border-brass">
+                  Inspect Plate &nearr;
+                </span>
+              </div>
+            </button>
+
+            <div class="p-6 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+                <span class="text-verdigris font-semibold">Nocturne &amp; Quay</span>
+                <span class="font-mono text-seabreeze">lisbon-harbor.jpg</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-parchment">
+                Lisbon Night Fog &amp; Stormy Harbor
+              </h3>
+              <p class="text-sm leading-relaxed text-seabreeze">
+                Mist drifts along damp cobblestones and warm streetlamps while violent night swells churn against the harbor wall—poetic, brooding, and heavy with winter salt.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Academy Grand Hall in Moonlight Engraving -->
+        <article class="gothic-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <button
+              type="button"
+              data-lightbox-trigger="2"
+              class="engraving-trigger group relative block w-full text-left focus:outline-none"
+              aria-label="Inspect Academy Grand Hall in Moonlight in full view"
+            >
+              <div class="engraving-frame relative aspect-[16/10] w-full overflow-hidden border-b border-brass/20">
+                <img
+                  src="academy-hall.jpg"
+                  alt="Academy Grand Hall in Moonlight showing towering bookshelves and pale lunar beams"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="hidden h-full w-full">
+                  <svg viewBox="0 0 800 500" class="h-full w-full object-cover" role="img" aria-label="Academy Grand Hall in Moonlight">
+                    <defs>
+                      <linearGradient id="moonBeam" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#cbe2df" stop-opacity="0.34" />
+                        <stop offset="100%" stop-color="#3b8c7a" stop-opacity="0.02" />
+                      </linearGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="#10181d" />
+                    <!-- Arched ceiling & fresco tint -->
+                    <path d="M0,120 Q400,-35 800,120 L800,500 L0,500 Z" fill="#182329" />
+                    <path d="M120,125 Q400,25 680,125" stroke="#c6a35d" stroke-width="1.4" fill="none" opacity="0.45" />
+                    <path d="M210,138 Q400,62 590,138" stroke="#3b8c7a" stroke-width="1.2" fill="none" opacity="0.45" />
+                    <!-- Tall arched window & moonlight shaft -->
+                    <path d="M135,140 Q180,95 225,140 L225,310 L135,310 Z" fill="#283d45" stroke="#c6a35d" stroke-width="1.5" />
+                    <polygon points="145,145 220,145 520,445 270,445" fill="url(#moonBeam)" />
+                    <!-- Bookshelf walls left & right -->
+                    <rect x="35" y="150" width="80" height="295" fill="#1b2429" stroke="#4a3d28" stroke-width="1.2" />
+                    <rect x="685" y="150" width="80" height="295" fill="#1b2429" stroke="#4a3d28" stroke-width="1.2" />
+                    <line x1="35" y1="220" x2="115" y2="220" stroke="#6d5836" stroke-width="1" />
+                    <line x1="35" y1="295" x2="115" y2="295" stroke="#6d5836" stroke-width="1" />
+                    <line x1="35" y1="370" x2="115" y2="370" stroke="#6d5836" stroke-width="1" />
+                    <line x1="685" y1="220" x2="765" y2="220" stroke="#6d5836" stroke-width="1" />
+                    <line x1="685" y1="295" x2="765" y2="295" stroke="#6d5836" stroke-width="1" />
+                    <line x1="685" y1="370" x2="765" y2="370" stroke="#6d5836" stroke-width="1" />
+                    <!-- Reading table & scholar silhouette -->
+                    <rect x="330" y="375" width="140" height="12" fill="#2c2318" stroke="#c6a35d" stroke-width="1" />
+                    <line x1="350" y1="387" x2="350" y2="445" stroke="#2c2318" stroke-width="3" />
+                    <line x1="450" y1="387" x2="450" y2="445" stroke="#2c2318" stroke-width="3" />
+                    <path d="M388,375 L395,332 L412,332 L418,375 Z" fill="#0d1317" />
+                    <circle cx="404" cy="322" r="7" fill="#0d1317" />
+                    <!-- Floating silver dust motes -->
+                    <circle cx="290" cy="235" r="1.8" fill="#ebe5d8" opacity="0.7" />
+                    <circle cx="335" cy="275" r="2.2" fill="#ebe5d8" opacity="0.6" />
+                    <circle cx="380" cy="310" r="1.5" fill="#ebe5d8" opacity="0.75" />
+                    <circle cx="430" cy="345" r="2" fill="#ebe5d8" opacity="0.55" />
+                  </svg>
+                </div>
+                <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-brass/40 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-parchment opacity-90 transition group-hover:border-brass">
+                  Inspect Plate &nearr;
+                </span>
+              </div>
+            </button>
+
+            <div class="p-6 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+                <span class="text-verdigris font-semibold">Archives &amp; Shadow</span>
+                <span class="font-mono text-seabreeze">academy-hall.jpg</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-parchment">
+                Academy Grand Hall in Moonlight
+              </h3>
+              <p class="text-sm leading-relaxed text-seabreeze">
+                Moonlight cuts through tall arched windows into a quiet sanctuary of timber shelves, fading vault frescoes, and silver dust—where scholarship borders on the uncanny.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Subterranean Stone Chapel Engraving -->
+        <article class="gothic-card rounded-2xl overflow-hidden flex flex-col justify-between">
+          <div>
+            <button
+              type="button"
+              data-lightbox-trigger="3"
+              class="engraving-trigger group relative block w-full text-left focus:outline-none"
+              aria-label="Inspect Subterranean Stone Chapel in full view"
+            >
+              <div class="engraving-frame relative aspect-[16/10] w-full overflow-hidden border-b border-brass/20">
+                <img
+                  src="subterranean-chapel.jpg"
+                  alt="Subterranean Stone Chapel depicting carved marine reliefs and lantern light"
+                  class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="hidden h-full w-full">
+                  <svg viewBox="0 0 800 500" class="h-full w-full object-cover" role="img" aria-label="Subterranean Stone Chapel">
+                    <defs>
+                      <radialGradient id="chapelLantern" cx="50%" cy="45%" r="50%">
+                        <stop offset="0%" stop-color="#3b8c7a" stop-opacity="0.32" />
+                        <stop offset="65%" stop-color="#c6a35d" stop-opacity="0.12" />
+                        <stop offset="100%" stop-color="#080b0e" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <rect width="800" height="500" fill="#0b1114" />
+                    <ellipse cx="420" cy="245" rx="330" ry="200" fill="url(#chapelLantern)" />
+                    <!-- Stone vault arches -->
+                    <path d="M50,460 L50,150 Q230,45 410,150 L410,460" fill="none" stroke="#485a5c" stroke-width="4" />
+                    <path d="M410,460 L410,165 Q585,75 750,165 L750,460" fill="none" stroke="#485a5c" stroke-width="4" />
+                    <!-- Carved marine relief medaillon -->
+                    <circle cx="215" cy="245" r="88" fill="#121d21" stroke="#c6a35d" stroke-width="1.6" />
+                    <circle cx="215" cy="245" r="24" fill="#1d3332" stroke="#3b8c7a" stroke-width="1.5" />
+                    <path d="M215,269 Q175,305 155,285 M215,269 Q190,320 185,325 M215,269 Q240,320 245,325 M215,269 Q255,305 275,285 M215,221 Q175,185 155,205 M215,221 Q255,185 275,205" stroke="#85a69e" stroke-width="2.2" fill="none" stroke-linecap="round" />
+                    <!-- Basalt desk & hooded figure -->
+                    <rect x="355" y="345" width="135" height="16" fill="#172226" stroke="#c6a35d" stroke-width="1.2" />
+                    <rect x="370" y="361" width="105" height="69" fill="#11191c" stroke="#3b4c4f" stroke-width="1.2" />
+                    <path d="M325,430 L342,335 L368,335 L382,430 Z" fill="#090d10" stroke="#3b8c7a" stroke-width="1" />
+                    <circle cx="355" cy="322" r="9" fill="#090d10" stroke="#c6a35d" stroke-width="1" />
+                    <!-- Hanging lantern -->
+                    <line x1="365" y1="90" x2="365" y2="185" stroke="#c6a35d" stroke-width="1.3" />
+                    <rect x="354" y="185" width="22" height="32" rx="3" fill="#1c2729" stroke="#c6a35d" stroke-width="1.5" />
+                    <circle cx="365" cy="201" r="5" fill="#e8b85a" />
+                  </svg>
+                </div>
+                <span class="pointer-events-none absolute bottom-3 right-3 rounded-lg border border-brass/40 bg-obsidian/85 px-2.5 py-1 text-[11px] font-medium text-parchment opacity-90 transition group-hover:border-brass">
+                  Inspect Plate &nearr;
+                </span>
+              </div>
+            </button>
+
+            <div class="p-6 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] uppercase tracking-wider">
+                <span class="text-verdigris font-semibold">Buried Sanctum</span>
+                <span class="font-mono text-seabreeze">subterranean-chapel.jpg</span>
+              </div>
+              <h3 class="font-serif text-2xl font-semibold text-parchment">
+                Subterranean Stone Chapel
+              </h3>
+              <p class="text-sm leading-relaxed text-seabreeze">
+                Carved into damp stone beneath the surface, tentacled reliefs and flickering lantern light evoke a forgotten chamber where secret rites once lingered out of sight.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL FOR ENGRAVINGS -->
+  <div
+    id="engravingLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian/90 p-4 backdrop-blur-sm"
+  >
+    <div class="gothic-card relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl p-5 sm:p-7 space-y-5">
+      <div class="flex items-start justify-between gap-4 border-b border-brass/20 pb-4">
+        <div>
+          <p id="lightboxFileLabel" class="font-mono text-xs text-verdigris"></p>
+          <h3 id="lightboxTitle" class="font-serif text-2xl font-semibold text-parchment sm:text-3xl"></h3>
+        </div>
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          class="rounded-xl border border-brass/35 bg-midnight px-3.5 py-2 text-xs font-medium text-parchment transition hover:border-brass"
+        >
+          Close &times;
+        </button>
+      </div>
+
+      <div class="engraving-frame overflow-hidden rounded-xl border border-brass/25">
+        <img
+          id="lightboxImage"
+          src=""
+          alt=""
+          class="max-h-[58vh] w-full object-contain mx-auto bg-obsidian"
+          onerror="this.style.display='none'; document.getElementById('lightboxFallback').classList.remove('hidden');"
+        />
+        <div id="lightboxFallback" class="hidden p-4 sm:p-6">
+          <div id="lightboxArtworkContainer" class="mx-auto max-h-[54vh] overflow-hidden rounded-lg"></div>
+          <p id="lightboxFallbackHint" class="mt-3 text-center text-xs text-seabreeze"></p>
+        </div>
+      </div>
+
+      <p id="lightboxCaption" class="font-serif text-lg italic leading-relaxed text-parchment/90 sm:text-xl"></p>
+    </div>
+  </div>
+
+  <!-- 5. ABOUT THE AUTHOR SECTION -->
+  <section id="about" class="border-b border-brass/15 bg-charcoal py-16 sm:py-24">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="gothic-card rounded-2xl p-6 sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <p class="font-display text-xs tracking-[0.22em] text-brass uppercase">
+              About the Author
+            </p>
+            <h2 class="font-serif text-4xl font-semibold text-parchment">
+              R. Andrade
+            </h2>
+            <p class="text-sm leading-relaxed text-parchment/90 sm:text-base">
+              R. Andrade is a Brazilian author and ESL educator who crafts atmospheric tales of 19th-century Gothic horror, Lovecraftian cosmic dread, and dark queer historical romance. Their writing explores the haunting intersection of desire, sacrifice, and the unknown—setting flawed aristocrats and relentless scholars against ancient, unfathomable forces.
+            </p>
+            <p class="text-sm leading-relaxed text-seabreeze sm:text-base">
+              Living by the sea with husband Jeff and their two dogs, Liliana and Dexter, R. Andrade draws ongoing inspiration from coastal mist, lonely lighthouses, historical archives, and dark vintage aesthetics.
+            </p>
+
+            <!-- Author Links -->
+            <div class="flex flex-wrap gap-3 pt-3">
+              <a
+                href="https://r-andrade.author-pages.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl border border-brass/40 bg-midnight px-4 py-2 text-xs font-medium text-parchment transition hover:border-brass"
+              >
+                Author Page &nearr;
+              </a>
+              <a
+                href="https://www.tiktok.com/@r.andrade_author"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl border border-brass/40 bg-midnight px-4 py-2 text-xs font-medium text-parchment transition hover:border-brass"
+              >
+                TikTok (@r.andrade_author) &nearr;
+              </a>
+              <a
+                href="https://www.facebook.com/profile.php?id=61596358809327"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl border border-brass/40 bg-midnight px-4 py-2 text-xs font-medium text-parchment transition hover:border-brass"
+              >
+                Facebook &nearr;
+              </a>
+              <a
+                href="https://r-andrade.author-pages.com/mailing-list"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-xl border border-verdigris/45 bg-verdigris/10 px-4 py-2 text-xs font-medium text-verdigris transition hover:bg-verdigris/20"
+              >
+                Mailing List &nearr;
+              </a>
+            </div>
+          </div>
+
+          <!-- Side Coastal / Companion Note -->
+          <div class="lg:col-span-4">
+            <div class="rounded-2xl border border-brass/20 bg-obsidian/85 p-6 space-y-3">
+              <span class="font-display text-xs tracking-[0.18em] text-brass uppercase">
+                Coastal Hearth
+              </span>
+              <p class="font-serif text-lg italic text-parchment">
+                &ldquo;Where lonely lighthouses pierce the thick mist, and twilight blurs the boundary between reality and shadow.&rdquo;
+              </p>
+              <div class="brass-divider"></div>
+              <p class="text-xs text-seabreeze leading-relaxed">
+                Home base by the ocean with <span class="text-parchment">Jeff</span> and faithful companions <span class="text-parchment">Liliana</span> &amp; <span class="text-parchment">Dexter</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. NEWSLETTER & CONNECT SECTION -->
+  <section id="connect" class="border-b border-brass/15 bg-obsidian py-16 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="gothic-card rounded-2xl p-6 sm:p-10 space-y-6">
+        <div class="text-center space-y-2 max-w-xl mx-auto">
+          <p class="font-display text-xs tracking-[0.22em] text-brass uppercase">
+            Dispatches &amp; Updates
+          </p>
+          <h2 class="font-serif text-3xl font-semibold text-parchment sm:text-4xl">
+            Newsletter &amp; Connect
+          </h2>
+          <p class="text-sm text-seabreeze">
+            Receive occasional dispatches on new releases, Gothic &amp; cosmic horror notes, and upcoming projects from R. Andrade.
+          </p>
+        </div>
+
+        <!-- Interactive Local Prototype Sign-Up Form -->
+        <form id="newsletterForm" class="mx-auto max-w-lg space-y-3" novalidate>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <label for="subscriberEmail" class="sr-only">Email address</label>
+            <input
+              id="subscriberEmail"
+              type="email"
+              placeholder="Enter your email address"
+              class="w-full flex-1 rounded-xl border border-brass/30 bg-midnight px-4 py-3 text-sm text-parchment placeholder-seabreeze/60 focus:border-brass focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="rounded-xl bg-brass px-6 py-3 text-sm font-semibold text-obsidian transition hover:bg-parchment shrink-0"
+            >
+              Join Dispatch
+            </button>
+          </div>
+          <p id="formFeedback" class="text-xs min-h-[1.25rem] text-center"></p>
+        </form>
+
+        <div class="brass-divider"></div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-seabreeze">
+          <span>Official Mailing List:</span>
+          <a
+            href="https://r-andrade.author-pages.com/mailing-list"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-brass underline underline-offset-4 hover:text-parchment"
+          >
+            r-andrade.author-pages.com/mailing-list
+          </a>
+          <span class="hidden sm:inline">&bull;</span>
+          <a
+            href="https://www.tiktok.com/@r.andrade_author"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-parchment hover:text-brass"
+          >
+            TikTok
+          </a>
+          <span>&bull;</span>
+          <a
+            href="https://www.facebook.com/profile.php?id=61596358809327"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-parchment hover:text-brass"
+          >
+            Facebook
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-charcoal py-10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left">
+      <div class="space-y-1">
+        <p class="font-display text-xs tracking-[0.2em] text-parchment uppercase">
+          Copyright &copy; 2026 R. Andrade. All rights reserved.
+        </p>
+        <p class="text-xs text-seabreeze">
+          Prototype layout prepared for R. Andrade &mdash; customizable for launch, domain hosting, and future titles.
+        </p>
+      </div>
+      <a href="#top" class="rounded-lg border border-brass/25 bg-midnight px-3.5 py-2 text-xs text-brass transition hover:border-brass">
+        Back to Top &uarr;
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Interactive logic for R. Andrade's author website prototype:
+     * - Hero quote & epigraph switcher
+     * - Subtle procedural ambient audio cue via Tone.js (triggered safely by user click)
+     * - Edition selector & clipboard copy helper
+     * - Excerpt switcher
+     * - World & Characters filter tabs
+     * - Newsletter prototype confirmation state
+     */
+    (function () {
+      // --- 1. HERO QUOTE / EPIGRAPH SWITCHER ---
+      const heroQuotes = [
+        {
+          tag: 'Charles Baudelaire (1857)',
+          text: '“Free man, you will always cherish the sea! The sea is your mirror; you contemplate your soul in the infinite unrolling of its billows, and your mind is an abyss no less bitter.”',
+          sub: 'Opening invocation from The Flowers of Evil, setting the maritime and psychological currents of What Lies Beneath.'
+        },
+        {
+          tag: 'Lisbon, December 1893',
+          text: '“The wind still howled through the ship rigging in the harbor, a persistent companion that made the office feel emptier.”',
+          sub: 'Winter cold along the Tagus as Marc de Veiga works beneath the vaulted ceilings of the Academy.'
+        },
+        {
+          tag: 'Secrets &amp; Relics',
+          text: '“If they come with the smell of the sea and the shadow of dead ships, keep the door locked.”',
+          sub: 'An echo of old warnings and hidden archives waiting beneath ordinary streets.'
+        }
+      ];
+
+      let quoteIndex = 0;
+      const heroQuoteTag = document.getElementById('heroQuoteTag');
+      const heroQuoteText = document.getElementById('heroQuoteText');
+      const heroQuoteSub = document.getElementById('heroQuoteSub');
+      const cycleQuoteBtn = document.getElementById('cycleQuoteBtn');
+
+      if (cycleQuoteBtn) {
+        cycleQuoteBtn.addEventListener('click', () => {
+          quoteIndex = (quoteIndex + 1) % heroQuotes.length;
+          const item = heroQuotes[quoteIndex];
+
+          // Trigger gentle fade animation
+          heroQuoteText.classList.remove('fade-swap');
+          void heroQuoteText.offsetWidth;
+          heroQuoteText.classList.add('fade-swap');
+
+          heroQuoteTag.innerHTML = item.tag;
+          heroQuoteText.innerHTML = item.text;
+          heroQuoteSub.innerHTML = item.sub;
+        });
+      }
+
+      // --- 2. SUBTLE PROCEDURAL AMBIENT AUDIO CUE (TONE.JS) ---
+      let audioActive = false;
+      let ambientSynth = null;
+      let ambientFilter = null;
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const audioDot = document.getElementById('audioDot');
+      const audioLabel = document.getElementById('audioLabel');
+      const audioNotice = document.getElementById('audioNotice');
+
+      async function toggleAtmosphereAudio() {
+        try {
+          if (typeof Tone === 'undefined') {
+            audioNotice.textContent = 'Ambient sound engine unavailable in this environment.';
+            return;
+          }
+
+          if (!audioActive) {
+            await Tone.start();
+
+            if (!ambientFilter) {
+              ambientFilter = new Tone.Filter({
+                type: 'lowpass',
+                frequency: 220,
+                Q: 1.5
+              }).toDestination();
+            }
+
+            if (!ambientSynth) {
+              ambientSynth = new Tone.AMSynth({
+                harmonicity: 1.5,
+                detune: -8,
+                oscillator: { type: 'sine' },
+                envelope: {
+                  attack: 2.5,
+                  decay: 2.0,
+                  sustain: 0.7,
+                  release: 3.0
+                },
+                modulation: { type: 'triangle' },
+                modulationEnvelope: {
+                  attack: 3.0,
+                  decay: 2.0,
+                  sustain: 0.5,
+                  release: 3.0
+                }
+              }).connect(ambientFilter);
+              ambientSynth.volume.value = -24;
+            }
+
+            ambientSynth.triggerAttack('D2');
+            audioActive = true;
+            audioToggleBtn.setAttribute('aria-pressed', 'true');
+            audioDot.className = 'h-2.5 w-2.5 rounded-full bg-verdigris';
+            audioLabel.textContent = 'Atmosphere Audio Cue: On';
+            audioNotice.textContent = 'Low coastal drone active. Click again to silence.';
+          } else {
+            if (ambientSynth) {
+              ambientSynth.triggerRelease();
+            }
+            audioActive = false;
+            audioToggleBtn.setAttribute('aria-pressed', 'false');
+            audioDot.className = 'h-2.5 w-2.5 rounded-full bg-seabreeze/50';
+            audioLabel.textContent = 'Atmosphere Audio Cue: Off';
+            audioNotice.textContent = '';
+          }
+        } catch (err) {
+          audioNotice.textContent = 'Unable to start audio cue right now.';
+        }
+      }
+
+      if (audioToggleBtn) {
+        audioToggleBtn.addEventListener('click', toggleAtmosphereAudio);
+      }
+
+      // --- 3. EDITION SELECTOR & LINK COPY ---
+      const mainAmazonUrl = 'https://www.amazon.com/dp/B0HKM7BJQM?dplnkId=7c6c14ad-0b4d-4a03-86b1-c47139041b82';
+      const tabKindle = document.getElementById('tabKindle');
+      const tabPrint = document.getElementById('tabPrint');
+      const editionDetailBox = document.getElementById('editionDetailBox');
+      const editionTitle = document.getElementById('editionTitle');
+      const editionBadge = document.getElementById('editionBadge');
+      const editionDesc = document.getElementById('editionDesc');
+      const editionStoreLink = document.getElementById('editionStoreLink');
+      const copyLinkBtn = document.getElementById('copyLinkBtn');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      function setEditionMode(mode) {
+        editionDetailBox.classList.remove('fade-swap');
+        void editionDetailBox.offsetWidth;
+        editionDetailBox.classList.add('fade-swap');
+        copyFeedback.textContent = '';
+
+        if (mode === 'kindle') {
+          tabKindle.setAttribute('aria-selected', 'true');
+          tabPrint.setAttribute('aria-selected', 'false');
+          tabKindle.className = 'edition-tab rounded-xl border border-brass bg-brass/15 px-4 py-3 text-left transition';
+          tabPrint.className = 'edition-tab rounded-xl border border-brass/25 bg-midnight px-4 py-3 text-left transition hover:border-brass/50';
+
+          editionTitle.textContent = 'Kindle Edition — Primary Amazon Listing';
+          editionBadge.textContent = 'Digital';
+          editionBadge.className = 'rounded bg-verdigris/20 px-2 py-0.5 text-[11px] font-medium text-verdigris';
+          editionDesc.innerHTML = 'Direct access to the primary Amazon listing for <em>What Lies Beneath</em> by R. Andrade. Ready for Kindle devices and reading apps.';
+          editionStoreLink.href = mainAmazonUrl;
+        } else {
+          tabKindle.setAttribute('aria-selected', 'false');
+          tabPrint.setAttribute('aria-selected', 'true');
+          tabPrint.className = 'edition-tab rounded-xl border border-brass bg-brass/15 px-4 py-3 text-left transition';
+          tabKindle.className = 'edition-tab rounded-xl border border-brass/25 bg-midnight px-4 py-3 text-left transition hover:border-brass/50';
+
+          editionTitle.textContent = 'Print Edition — ASIN B0HL643TR6';
+          editionBadge.textContent = 'Paperback / Print';
+          editionBadge.className = 'rounded bg-brass/20 px-2 py-0.5 text-[11px] font-medium text-brass';
+          editionDesc.innerHTML = 'Physical print edition cataloged under ASIN <span class="font-mono text-parchment">B0HL643TR6</span> across regional Amazon storefronts.';
+          editionStoreLink.href = mainAmazonUrl;
+        }
+      }
+
+      if (tabKindle && tabPrint) {
+        tabKindle.addEventListener('click', () => setEditionMode('kindle'));
+        tabPrint.addEventListener('click', () => setEditionMode('print'));
+      }
+
+      if (copyLinkBtn) {
+        copyLinkBtn.addEventListener('click', () => {
+          try {
+            const tempInput = document.createElement('input');
+            tempInput.value = mainAmazonUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            copyFeedback.textContent = 'Amazon link copied to clipboard.';
+          } catch (e) {
+            copyFeedback.textContent = 'Link ready above to select and copy.';
+          }
+        });
+      }
+
+      // --- 4. EXCERPT / EPIGRAPH SWITCHER ---
+      const excerpts = {
+        epigraph: {
+          heading: 'Epigraph • Charles Baudelaire, The Flowers of Evil (1857)',
+          body: '“Free man, you will always cherish the sea! The sea is your mirror; you contemplate your soul in the infinite unrolling of its billows, and your mind is an abyss no less bitter.”'
+        },
+        archive: {
+          heading: '1893 Lisbon Archive • The Academy',
+          body: '“Silver dust turned in the moonlight filtering through the high windows. Pastels and gold stretched across the vault, where grand allegories of Science and Truth covered the ceiling—though the paint was peeling, and shadows waited in the lower stacks.”'
+        },
+        teaser: {
+          heading: 'Spoiler-Free Teaser • An Unlikely Encounter',
+          body: '“He wore a heavy coat stiffened by salt air—a strange detail for someone who appeared so affluent. When he set the tarnished brass astrolabe upon the desk, the quiet of an ordinary archive night began to unravel.”'
+        }
+      };
+
+      const excerptBtns = document.querySelectorAll('.excerpt-btn');
+      const excerptCard = document.getElementById('excerptCard');
+      const excerptHeading = document.getElementById('excerptHeading');
+      const excerptBody = document.getElementById('excerptBody');
+
+      excerptBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-excerpt');
+          const data = excerpts[key];
+          if (!data) return;
+
+          excerptBtns.forEach((b) => {
+            b.className = 'excerpt-btn rounded-lg border border-brass/25 bg-midnight px-3 py-1.5 text-xs font-medium text-seabreeze transition hover:text-parchment';
+          });
+          btn.className = 'excerpt-btn rounded-lg border border-brass bg-brass/20 px-3 py-1.5 text-xs font-medium text-parchment transition';
+
+          excerptCard.classList.remove('fade-swap');
+          void excerptCard.offsetWidth;
+          excerptCard.classList.add('fade-swap');
+
+          excerptHeading.textContent = data.heading;
+          excerptBody.textContent = data.body;
+        });
+      });
+
+      // --- 5. WORLD & CHARACTERS FILTER ---
+      const filterBtns = document.querySelectorAll('.world-filter-btn');
+      const worldCards = document.querySelectorAll('.world-card');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-world-filter');
+
+          filterBtns.forEach((b) => {
+            b.className = 'world-filter-btn rounded-lg px-3.5 py-2 text-xs font-medium text-seabreeze transition hover:text-parchment';
+          });
+          btn.className = 'world-filter-btn rounded-lg bg-brass px-3.5 py-2 text-xs font-semibold text-obsidian transition';
+
+          worldCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            const shouldShow = filter === 'all' || filter === category;
+            card.style.display = shouldShow ? '' : 'none';
+          });
+        });
+      });
+
+      // --- 5B. GOTHIC ENGRAVINGS LIGHTBOX MODAL ---
+      const engravingPlates = [
+        {
+          src: 'maritime-chart.jpg',
+          file: 'maritime-chart.jpg',
+          title: 'Maritime Chart of the Lusitanian Coast & Atlantic',
+          alt: 'Maritime Chart of the Lusitanian Coast and Atlantic showing compass rose, coastline, and sea legends',
+          caption: 'Aged parchment, compass lines, and treacherous waters tracing the southern coast and Atlantic reaches—where charted harbors give way to deep, uncharted currents.',
+          svgMarkup: '<svg viewBox="0 0 800 500" class="h-full w-full" role="img" aria-label="Maritime Chart of the Lusitanian Coast and Atlantic"><defs><linearGradient id="lbChart" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e3d3b0"/><stop offset="55%" stop-color="#d2be94"/><stop offset="100%" stop-color="#b69e72"/></linearGradient></defs><rect width="800" height="500" fill="url(#lbChart)"/><rect x="22" y="22" width="756" height="456" fill="none" stroke="#3c2d1d" stroke-width="2.5"/><rect x="30" y="30" width="740" height="440" fill="none" stroke="#6b5133" stroke-width="1" stroke-dasharray="6 4"/><g transform="translate(220,310)" stroke="#2f2214" fill="none"><circle r="76" stroke-width="1.2" opacity="0.7"/><circle r="54" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/><line x1="-180" y1="0" x2="520" y2="-40" stroke="#5c462b" stroke-width="0.75" opacity="0.45"/><line x1="-140" y1="-160" x2="480" y2="140" stroke="#5c462b" stroke-width="0.75" opacity="0.45"/><line x1="-80" y1="170" x2="460" y2="-160" stroke="#5c462b" stroke-width="0.75" opacity="0.45"/><polygon points="0,-78 10,-14 0,0 -10,-14" fill="#2f2214"/><polygon points="0,78 10,14 0,0 -10,14" fill="#2f2214"/><polygon points="78,0 14,10 0,0 14,-10" fill="#2f2214"/><polygon points="-78,0 -14,10 0,0 -14,-10" fill="#2f2214"/><circle r="7" fill="#3b8c7a" stroke="#2f2214" stroke-width="1.4"/></g><path d="M360,30 C375,85 350,130 335,175 C320,220 275,248 285,272 C298,295 390,275 465,295 C530,312 585,365 620,470 L770,470 L770,30 Z" fill="#c3ad82" stroke="#2f2214" stroke-width="2"/><path d="M95,145 Q125,115 155,145 T215,145 Q235,130 250,138" stroke="#2f2214" stroke-width="2.2" fill="none"/><circle cx="253" cy="137" r="4" fill="#2f2214"/><rect x="520" y="48" width="225" height="92" fill="#e8dac0" stroke="#2f2214" stroke-width="1.6"/><text x="632" y="72" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#261b10" letter-spacing="1.5">MARIS LUSITANICI</text><text x="632" y="92" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="15" fill="#3a2a1a">Ora Australis &amp; Oceanus</text><text x="632" y="114" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#544029" letter-spacing="2">ANNO MDCCCXCIII</text><text x="145" y="88" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="15" fill="#261b10" letter-spacing="2.5">OCEANUS</text><text x="145" y="108" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="13" fill="#261b10" letter-spacing="2">OCCIDENTALIS</text></svg>'
+        },
+        {
+          src: 'lisbon-harbor.jpg',
+          file: 'lisbon-harbor.jpg',
+          title: 'Lisbon Night Fog & Stormy Harbor',
+          alt: 'Lisbon Night Fog and Stormy Harbor with lantern-lit streets and restless dark waves',
+          caption: 'Mist drifts along damp cobblestones and warm streetlamps while violent night swells churn against the harbor wall—poetic, brooding, and heavy with winter salt.',
+          svgMarkup: '<svg viewBox="0 0 800 500" class="h-full w-full" role="img" aria-label="Lisbon Night Fog and Stormy Harbor"><defs><linearGradient id="lbHarbor" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b1318"/><stop offset="55%" stop-color="#182a30"/><stop offset="100%" stop-color="#223b3b"/></linearGradient><radialGradient id="lbLamp" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#e8b85a" stop-opacity="0.65"/><stop offset="100%" stop-color="#e8b85a" stop-opacity="0"/></radialGradient></defs><rect width="800" height="500" fill="url(#lbHarbor)"/><path d="M0,335 Q120,305 240,335 T480,335 T720,335 T800,330 L800,500 L0,500 Z" fill="#101f24"/><path d="M0,365 Q150,340 300,368 T600,365 T800,360" stroke="#7fa39c" stroke-width="2" fill="none" opacity="0.6"/><polygon points="0,20 195,95 195,430 0,500" fill="#131c21" stroke="#34494e" stroke-width="1.5"/><polygon points="800,10 610,115 610,440 800,500" fill="#11191e" stroke="#34494e" stroke-width="1.5"/><path d="M200,295 Q360,235 610,275 L610,335 L200,335 Z" fill="#16252b"/><circle cx="235" cy="205" r="78" fill="url(#lbLamp)"/><line x1="235" y1="205" x2="235" y2="335" stroke="#29383d" stroke-width="3"/><circle cx="235" cy="205" r="5" fill="#f3ca74"/><path d="M275,380 L292,315 L312,315 L328,382 Z" fill="#090e12" stroke="#5b7a78" stroke-width="1"/><circle cx="302" cy="305" r="8" fill="#090e12" stroke="#5b7a78" stroke-width="1"/></svg>'
+        },
+        {
+          src: 'academy-hall.jpg',
+          file: 'academy-hall.jpg',
+          title: 'Academy Grand Hall in Moonlight',
+          alt: 'Academy Grand Hall in Moonlight showing towering bookshelves and pale lunar beams',
+          caption: 'Moonlight cuts through tall arched windows into a quiet sanctuary of timber shelves, fading vault frescoes, and silver dust—where scholarship borders on the uncanny.',
+          svgMarkup: '<svg viewBox="0 0 800 500" class="h-full w-full" role="img" aria-label="Academy Grand Hall in Moonlight"><defs><linearGradient id="lbMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cbe2df" stop-opacity="0.34"/><stop offset="100%" stop-color="#3b8c7a" stop-opacity="0.02"/></linearGradient></defs><rect width="800" height="500" fill="#10181d"/><path d="M0,120 Q400,-35 800,120 L800,500 L0,500 Z" fill="#182329"/><path d="M135,140 Q180,95 225,140 L225,310 L135,310 Z" fill="#283d45" stroke="#c6a35d" stroke-width="1.5"/><polygon points="145,145 220,145 520,445 270,445" fill="url(#lbMoon)"/><rect x="35" y="150" width="80" height="295" fill="#1b2429" stroke="#4a3d28" stroke-width="1.2"/><rect x="685" y="150" width="80" height="295" fill="#1b2429" stroke="#4a3d28" stroke-width="1.2"/><rect x="330" y="375" width="140" height="12" fill="#2c2318" stroke="#c6a35d" stroke-width="1"/><path d="M388,375 L395,332 L412,332 L418,375 Z" fill="#0d1317"/><circle cx="404" cy="322" r="7" fill="#0d1317"/><circle cx="335" cy="275" r="2.2" fill="#ebe5d8" opacity="0.6"/><circle cx="380" cy="310" r="1.5" fill="#ebe5d8" opacity="0.75"/></svg>'
+        },
+        {
+          src: 'subterranean-chapel.jpg',
+          file: 'subterranean-chapel.jpg',
+          title: 'Subterranean Stone Chapel',
+          alt: 'Subterranean Stone Chapel depicting carved marine reliefs and lantern light',
+          caption: 'Carved into damp stone beneath the surface, tentacled reliefs and flickering lantern light evoke a forgotten chamber where secret rites once lingered out of sight.',
+          svgMarkup: '<svg viewBox="0 0 800 500" class="h-full w-full" role="img" aria-label="Subterranean Stone Chapel"><defs><radialGradient id="lbChapel" cx="50%" cy="45%" r="50%"><stop offset="0%" stop-color="#3b8c7a" stop-opacity="0.32"/><stop offset="65%" stop-color="#c6a35d" stop-opacity="0.12"/><stop offset="100%" stop-color="#080b0e" stop-opacity="0"/></radialGradient></defs><rect width="800" height="500" fill="#0b1114"/><ellipse cx="420" cy="245" rx="330" ry="200" fill="url(#lbChapel)"/><path d="M50,460 L50,150 Q230,45 410,150 L410,460" fill="none" stroke="#485a5c" stroke-width="4"/><path d="M410,460 L410,165 Q585,75 750,165 L750,460" fill="none" stroke="#485a5c" stroke-width="4"/><circle cx="215" cy="245" r="88" fill="#121d21" stroke="#c6a35d" stroke-width="1.6"/><circle cx="215" cy="245" r="24" fill="#1d3332" stroke="#3b8c7a" stroke-width="1.5"/><rect x="355" y="345" width="135" height="16" fill="#172226" stroke="#c6a35d" stroke-width="1.2"/><line x1="365" y1="90" x2="365" y2="185" stroke="#c6a35d" stroke-width="1.3"/><circle cx="365" cy="201" r="5" fill="#e8b85a"/></svg>'
+        },
+        {
+          src: 'hero-characters.jpg',
+          file: 'hero-characters.jpg',
+          title: 'Two Men Against the Night Tide',
+          alt: 'Marc de Veiga and Edward Galanis standing on a misty stone walkway beside a lantern and dark harbor waves at night',
+          caption: 'Along the fog-draped stone walkway beside the harbor, an archivist’s ledger meets a traveler’s quiet resolve beneath lantern light and restless Atlantic swells.',
+          svgMarkup: '<svg viewBox="0 0 800 450" class="h-full w-full" role="img" aria-label="Two characters on a misty coastal stone walkway at night"><defs><linearGradient id="lbHeroWalk" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#091015"/><stop offset="55%" stop-color="#142329"/><stop offset="100%" stop-color="#1c3033"/></linearGradient><radialGradient id="lbHeroLantern" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f0c065" stop-opacity="0.65"/><stop offset="100%" stop-color="#f0c065" stop-opacity="0"/></radialGradient></defs><rect width="800" height="450" fill="url(#lbHeroWalk)"/><path d="M470,325 Q585,295 705,322 T800,318 L800,450 L470,450 Z" fill="#0f1d22"/><path d="M485,352 Q600,328 720,355 T800,350" stroke="#7ea29b" stroke-width="1.8" fill="none" opacity="0.55"/><rect x="470" y="318" width="330" height="14" fill="#182428" stroke="#475c61" stroke-width="1.2"/><polygon points="0,0 165,0 165,450 0,450" fill="#11191e" stroke="#36484d" stroke-width="1.4"/><circle cx="195" cy="120" r="85" fill="url(#lbHeroLantern)"/><line x1="165" y1="120" x2="195" y2="120" stroke="#c6a35d" stroke-width="2"/><circle cx="195" cy="120" r="5" fill="#f6cf7e"/><path d="M235,450 L255,255 L345,255 L368,450 Z" fill="#1a2226" stroke="#8a9ba0" stroke-width="1.2"/><circle cx="300" cy="215" r="26" fill="#252e33" stroke="#d5cab8" stroke-width="1.3"/><circle cx="291" cy="215" r="6" fill="none" stroke="#c6a35d" stroke-width="1.3"/><circle cx="309" cy="215" r="6" fill="none" stroke="#c6a35d" stroke-width="1.3"/><polygon points="278,340 325,326 332,356 285,370" fill="#2f2419" stroke="#c6a35d" stroke-width="1.2"/><path d="M365,450 L388,235 L495,235 L520,450 Z" fill="#11171c" stroke="#6f848a" stroke-width="1.2"/><circle cx="442" cy="192" r="28" fill="#1b2328" stroke="#d5cab8" stroke-width="1.3"/><polygon points="424,235 460,235 442,278" fill="#1f3536" stroke="#c6a35d" stroke-width="1.1"/></svg>'
+        }
+      ];
+
+      const lightboxModal = document.getElementById('engravingLightbox');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxFallback = document.getElementById('lightboxFallback');
+      const lightboxArtworkContainer = document.getElementById('lightboxArtworkContainer');
+      const lightboxFallbackHint = document.getElementById('lightboxFallbackHint');
+      const lightboxFileLabel = document.getElementById('lightboxFileLabel');
+      const lightboxTitle = document.getElementById('lightboxTitle');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxTriggers = document.querySelectorAll('[data-lightbox-trigger]');
+
+      function openLightbox(index) {
+        const plate = engravingPlates[index];
+        if (!plate || !lightboxModal) return;
+
+        lightboxFileLabel.textContent = 'File: ' + plate.file;
+        lightboxTitle.textContent = plate.title;
+        lightboxCaption.textContent = plate.caption;
+        if (lightboxArtworkContainer) {
+          lightboxArtworkContainer.innerHTML = plate.svgMarkup || '';
+        }
+        lightboxFallbackHint.textContent =
+          'Showing built-in engraving plate. Place ' + plate.file + ' in the same folder as your HTML file to override with your local JPG.';
+
+        lightboxFallback.classList.add('hidden');
+        lightboxImage.style.display = '';
+        lightboxImage.src = plate.src;
+        lightboxImage.alt = plate.alt;
+
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        if (!lightboxModal) return;
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+      }
+
+      lightboxTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-lightbox-trigger'), 10);
+          if (!Number.isNaN(idx)) {
+            openLightbox(idx);
+          }
+        });
+      });
+
+      if (closeLightboxBtn) {
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+      }
+
+      if (lightboxModal) {
+        lightboxModal.addEventListener('click', (event) => {
+          if (event.target === lightboxModal) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && lightboxModal && !lightboxModal.classList.contains('hidden')) {
+          closeLightbox();
+        }
+      });
+
+      // --- 6. NEWSLETTER PROTOTYPE FORM FEEDBACK ---
+      const newsletterForm = document.getElementById('newsletterForm');
+      const subscriberEmail = document.getElementById('subscriberEmail');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (newsletterForm && subscriberEmail && formFeedback) {
+        newsletterForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const emailVal = subscriberEmail.value.trim();
+
+          if (!emailVal || !emailVal.includes('@')) {
+            formFeedback.className = 'text-xs min-h-[1.25rem] text-center text-brass';
+            formFeedback.textContent = 'Please enter a valid email address to preview the sign-up state.';
+            return;
+          }
+
+          formFeedback.className = 'text-xs min-h-[1.25rem] text-center text-verdigris';
+          formFeedback.innerHTML =
+            'Prototype preview: <strong>' +
+            emailVal.replace(/</g, '&lt;').replace(/>/g, '&gt;') +
+            '</strong> noted locally. You can also register directly via <a href="https://r-andrade.author-pages.com/mailing-list" target="_blank" rel="noopener noreferrer" class="underline text-parchment">r-andrade.author-pages.com/mailing-list</a>.';
+          subscriberEmail.value = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
